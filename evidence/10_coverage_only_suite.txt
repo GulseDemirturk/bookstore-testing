@@ -1,0 +1,37 @@
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage XML written to file evidence/coverage_coverage_only_suite.xml
+M01  bookstore/pricing.py:2   survived     0 failing tests
+M02  bookstore/pricing.py:4   survived     0 failing tests
+M03  bookstore/pricing.py:4   killed       1 failing tests
+M04  bookstore/pricing.py:5   killed       1 failing tests
+M05  bookstore/pricing.py:8   killed       2 failing tests
+M06  bookstore/pricing.py:14  survived     0 failing tests
+M07  bookstore/pricing.py:16  survived     0 failing tests
+M08  bookstore/pricing.py:19  killed       1 failing tests
+M09  bookstore/pricing.py:20  killed       2 failing tests
+M10  bookstore/pricing.py:26  survived     0 failing tests
+M11  bookstore/pricing.py:27  survived     0 failing tests
+M12  bookstore/orders.py:12  survived     0 failing tests
+M13  bookstore/orders.py:12  survived     0 failing tests
+M14  bookstore/orders.py:14  survived     0 failing tests
+M15  bookstore/orders.py:17  killed       1 failing tests
+M16  bookstore/orders.py:24  survived     0 failing tests
+M17  bookstore/orders.py:30  survived     0 failing tests
+M18  bookstore/orders.py:32  killed       1 failing tests
+M19  bookstore/orders.py:14  invalid      1 failing tests
+Wrote /tmp/work/bookstore_project/mutation/results_coverage_only.csv
+M20  bookstore/orders.py:18  killed       1 failing tests
+M21  bookstore/pricing.py:7   killed       1 failing tests
+M22  bookstore/pricing.py:22  killed       2 failing tests
+M23  bookstore/orders.py:16  survived     0 failing tests
+M24  bookstore/orders.py:26  killed       1 failing tests
+M25  bookstore/orders.py:10  killed       1 failing tests
+M26  bookstore/pricing.py:2   survived     0 failing tests
+M27  bookstore/orders.py:6   killed       1 failing tests
+Wrote /tmp/work/bookstore_project/mutation/results_coverage_only_round2.csv

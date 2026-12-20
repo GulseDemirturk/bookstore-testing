@@ -1,0 +1,22 @@
+=== test_flaky_before.py
+run 1 | order: test_initial_stock_is_three test_cancel_restores_stock test_place_order | 3 passed in 0.01s
+run 2 | order: test_initial_stock_is_three test_cancel_restores_stock test_place_order | 3 passed in 0.01s
+run 3 | order: test_initial_stock_is_three test_cancel_restores_stock test_place_order | 3 passed in 0.01s
+run 4 | order: test_cancel_restores_stock test_initial_stock_is_three test_place_order | 3 passed in 0.01s
+run 5 | order: test_place_order test_initial_stock_is_three test_cancel_restores_stock | 2 failed, 1 passed in 0.02s
+run 6 | order: test_initial_stock_is_three test_place_order test_cancel_restores_stock | 1 failed, 2 passed in 0.02s
+run 7 | order: test_cancel_restores_stock test_place_order test_initial_stock_is_three | 1 failed, 2 passed in 0.01s
+run 8 | order: test_cancel_restores_stock test_initial_stock_is_three test_place_order | 3 passed in 0.01s
+run 9 | order: test_place_order test_cancel_restores_stock test_initial_stock_is_three | 2 failed, 1 passed in 0.01s
+run 10 | order: test_initial_stock_is_three test_place_order test_cancel_restores_stock | 1 failed, 2 passed in 0.01s
+=== test_flaky_after.py
+run 1 | order: test_initial_stock_is_three test_cancel_restores_stock test_place_order | 3 passed in 0.01s
+run 2 | order: test_initial_stock_is_three test_cancel_restores_stock test_place_order | 3 passed in 0.01s
+run 3 | order: test_initial_stock_is_three test_cancel_restores_stock test_place_order | 3 passed in 0.01s
+run 4 | order: test_cancel_restores_stock test_initial_stock_is_three test_place_order | 3 passed in 0.01s
+run 5 | order: test_place_order test_initial_stock_is_three test_cancel_restores_stock | 3 passed in 0.01s
+run 6 | order: test_initial_stock_is_three test_place_order test_cancel_restores_stock | 3 passed in 0.01s
+run 7 | order: test_cancel_restores_stock test_place_order test_initial_stock_is_three | 3 passed in 0.01s
+run 8 | order: test_cancel_restores_stock test_initial_stock_is_three test_place_order | 3 passed in 0.01s
+run 9 | order: test_place_order test_cancel_restores_stock test_initial_stock_is_three | 3 passed in 0.01s
+run 10 | order: test_initial_stock_is_three test_place_order test_cancel_restores_stock | 3 passed in 0.01s

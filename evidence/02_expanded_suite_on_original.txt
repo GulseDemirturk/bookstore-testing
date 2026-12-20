@@ -1,0 +1,278 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/work/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 82 items
+
+tests/test_orders.py::test_o2_successful_order_effects PASSED            [  1%]
+tests/test_orders.py::test_o2_stored_total_uses_pricing_rules FAILED     [  2%]
+tests/test_orders.py::test_o2_flags_are_passed_to_pricing PASSED         [  3%]
+tests/test_orders.py::test_o2_other_skus_unchanged PASSED                [  4%]
+tests/test_orders.py::test_o2_initial_stock_is_copied PASSED             [  6%]
+tests/test_orders.py::test_o1_valid_quantity_boundaries[1] PASSED        [  7%]
+tests/test_orders.py::test_o1_valid_quantity_boundaries[4] PASSED        [  8%]
+tests/test_orders.py::test_o1_valid_quantity_boundaries[5] FAILED        [  9%]
+tests/test_orders.py::test_o1_exact_stock_of_single_item FAILED          [ 10%]
+tests/test_orders.py::test_o1_minimum_unit_price PASSED                  [ 12%]
+tests/test_orders.py::test_o1_invalid_order_raises_and_changes_nothing[X-1-100] PASSED [ 13%]
+tests/test_orders.py::test_o1_invalid_order_raises_and_changes_nothing[A-0-100] PASSED [ 14%]
+tests/test_orders.py::test_o1_invalid_order_raises_and_changes_nothing[A--1-100] PASSED [ 15%]
+tests/test_orders.py::test_o1_invalid_order_raises_and_changes_nothing[A-1-0] PASSED [ 17%]
+tests/test_orders.py::test_o1_invalid_order_raises_and_changes_nothing[A-1--1] PASSED [ 18%]
+tests/test_orders.py::test_o1_invalid_order_raises_and_changes_nothing[A-6-100] PASSED [ 19%]
+tests/test_orders.py::test_o1_invalid_order_raises_and_changes_nothing[A-100-100] PASSED [ 20%]
+tests/test_orders.py::test_o1_invalid_order_raises_and_changes_nothing[Z-1-100] PASSED [ 21%]
+tests/test_orders.py::test_o1_duplicate_order_id_raises_and_changes_nothing PASSED [ 23%]
+tests/test_orders.py::test_o1_order_id_stays_used_after_cancel PASSED    [ 24%]
+tests/test_orders.py::test_o1_stock_exhausted_by_earlier_orders FAILED   [ 25%]
+tests/test_orders.py::test_o3_ship_placed_order PASSED                   [ 26%]
+tests/test_orders.py::test_o3_cancel_placed_order_restores_stock PASSED  [ 28%]
+tests/test_orders.py::test_o3_cancel_restores_only_its_own_quantity PASSED [ 29%]
+tests/test_orders.py::test_o4_terminal_states_reject_transitions[ship-ship] PASSED [ 30%]
+tests/test_orders.py::test_o4_terminal_states_reject_transitions[ship-cancel] FAILED [ 31%]
+tests/test_orders.py::test_o4_terminal_states_reject_transitions[cancel-ship] PASSED [ 32%]
+tests/test_orders.py::test_o4_terminal_states_reject_transitions[cancel-cancel] PASSED [ 34%]
+tests/test_orders.py::test_o4_cancel_twice_restores_stock_once PASSED    [ 35%]
+tests/test_orders.py::test_o4_unknown_order_raises_key_error[ship] PASSED [ 36%]
+tests/test_orders.py::test_o4_unknown_order_raises_key_error[cancel] PASSED [ 37%]
+tests/test_pricing.py::test_p1_negative_subtotal_raises[-1-discount_rate-args0] PASSED [ 39%]
+tests/test_pricing.py::test_p1_negative_subtotal_raises[-1-shipping_fee-args1] PASSED [ 40%]
+tests/test_pricing.py::test_p1_negative_subtotal_raises[-1-order_total-args2] PASSED [ 41%]
+tests/test_pricing.py::test_p1_negative_subtotal_raises[-10000-discount_rate-args0] PASSED [ 42%]
+tests/test_pricing.py::test_p1_negative_subtotal_raises[-10000-shipping_fee-args1] PASSED [ 43%]
+tests/test_pricing.py::test_p1_negative_subtotal_raises[-10000-order_total-args2] PASSED [ 45%]
+tests/test_pricing.py::test_p1_zero_subtotal_is_valid PASSED             [ 46%]
+tests/test_pricing.py::test_p2_discount_decision_table[D1] FAILED        [ 47%]
+tests/test_pricing.py::test_p2_discount_decision_table[D2] FAILED        [ 48%]
+tests/test_pricing.py::test_p2_discount_decision_table[D3] PASSED        [ 50%]
+tests/test_pricing.py::test_p2_discount_decision_table[D4] PASSED        [ 51%]
+tests/test_pricing.py::test_p2_discount_decision_table[D5] PASSED        [ 52%]
+tests/test_pricing.py::test_p2_discount_decision_table[D6] PASSED        [ 53%]
+tests/test_pricing.py::test_p2_discount_decision_table[D7] PASSED        [ 54%]
+tests/test_pricing.py::test_p2_discount_decision_table[D8] PASSED        [ 56%]
+tests/test_pricing.py::test_p2_premium_threshold_boundaries[1-10] PASSED [ 57%]
+tests/test_pricing.py::test_p2_premium_threshold_boundaries[9999-10] PASSED [ 58%]
+tests/test_pricing.py::test_p2_premium_threshold_boundaries[10000-15] FAILED [ 59%]
+tests/test_pricing.py::test_p2_premium_threshold_boundaries[10001-15] PASSED [ 60%]
+tests/test_pricing.py::test_p2_premium_threshold_boundaries[50000-15] PASSED [ 62%]
+tests/test_pricing.py::test_p2_premium_and_coupon_do_not_stack[0] PASSED [ 63%]
+tests/test_pricing.py::test_p2_premium_and_coupon_do_not_stack[9999] PASSED [ 64%]
+tests/test_pricing.py::test_p2_premium_and_coupon_do_not_stack[10000] PASSED [ 65%]
+tests/test_pricing.py::test_p2_premium_and_coupon_do_not_stack[20000] PASSED [ 67%]
+tests/test_pricing.py::test_p2_non_premium_threshold_irrelevant[0] PASSED [ 68%]
+tests/test_pricing.py::test_p2_non_premium_threshold_irrelevant[9999] PASSED [ 69%]
+tests/test_pricing.py::test_p2_non_premium_threshold_irrelevant[10000] PASSED [ 70%]
+tests/test_pricing.py::test_p2_non_premium_threshold_irrelevant[20000] PASSED [ 71%]
+tests/test_pricing.py::test_p3_shipping_decision_table[S1] PASSED        [ 73%]
+tests/test_pricing.py::test_p3_shipping_decision_table[S2] PASSED        [ 74%]
+tests/test_pricing.py::test_p3_shipping_decision_table[S3] PASSED        [ 75%]
+tests/test_pricing.py::test_p3_shipping_decision_table[S4] PASSED        [ 76%]
+tests/test_pricing.py::test_p3_shipping_decision_table[S5] PASSED        [ 78%]
+tests/test_pricing.py::test_p3_shipping_decision_table[S6] PASSED        [ 79%]
+tests/test_pricing.py::test_p3_shipping_decision_table[S7] PASSED        [ 80%]
+tests/test_pricing.py::test_p3_shipping_decision_table[S8] PASSED        [ 81%]
+tests/test_pricing.py::test_p3_free_shipping_boundaries[0-1000] PASSED   [ 82%]
+tests/test_pricing.py::test_p3_free_shipping_boundaries[14999-1000] PASSED [ 84%]
+tests/test_pricing.py::test_p3_free_shipping_boundaries[15000-0] PASSED  [ 85%]
+tests/test_pricing.py::test_p3_free_shipping_boundaries[15001-0] PASSED  [ 86%]
+tests/test_pricing.py::test_p4_order_total[5000-False-False-False-6000] PASSED [ 87%]
+tests/test_pricing.py::test_p4_order_total[5000-False-True-True-6250] PASSED [ 89%]
+tests/test_pricing.py::test_p4_order_total[9999-True-False-False-9500] PASSED [ 90%]
+tests/test_pricing.py::test_p4_order_total[10000-True-False-False-9000] FAILED [ 91%]
+tests/test_pricing.py::test_p4_order_total[101-False-True-False-1096] PASSED [ 92%]
+tests/test_pricing.py::test_p4_order_total[14999-False-True-False-15250] PASSED [ 93%]
+tests/test_pricing.py::test_p4_order_total[15000-True-False-True-12750] PASSED [ 95%]
+tests/test_pricing.py::test_p4_order_total[15789-False-True-False-15000] PASSED [ 96%]
+tests/test_pricing.py::test_p4_shipping_uses_original_subtotal_not_discounted PASSED [ 97%]
+tests/test_starter.py::test_standard_shipping PASSED                     [ 98%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+=================================== FAILURES ===================================
+___________________ test_o2_stored_total_uses_pricing_rules ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f1169c5f950>
+
+    def test_o2_stored_total_uses_pricing_rules(shop):
+        """2 x 5,000 = 10,000 premium -> 15% discount, 500 shipping."""
+        total = shop.place('O1', 'A', 2, 5000, premium=True)
+>       assert total == order_total(10000, True, False, False) == 9000
+E       assert 9500 == 9000
+E        +  where 9500 = order_total(10000, True, False, False)
+
+tests/test_orders.py:31: AssertionError
+_____________________ test_o1_valid_quantity_boundaries[5] _____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f1169a7deb0>, quantity = 5
+
+    @pytest.mark.parametrize('quantity', [1, 4, 5])
+    def test_o1_valid_quantity_boundaries(shop, quantity):
+        """BVA: 1 (min), stock-1, stock (exact stock is permitted)."""
+>       shop.place('O1', 'A', quantity, 100)
+
+tests/test_orders.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f1169a7deb0>, order_id = 'O1'
+sku = 'A', quantity = 5, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+______________________ test_o1_exact_stock_of_single_item ______________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f1169a7ef30>
+
+    def test_o1_exact_stock_of_single_item(shop):
+>       shop.place('O1', 'B', 1, 100)
+
+tests/test_orders.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f1169a7ef30>, order_id = 'O1'
+sku = 'B', quantity = 1, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+__________________ test_o1_stock_exhausted_by_earlier_orders ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x7f1169a7fec0>
+snapshot = <function snapshot.<locals>.take at 0x7f1169a4e020>
+
+    def test_o1_stock_exhausted_by_earlier_orders(shop, snapshot):
+        shop.place('O1', 'A', 3, 100)
+>       shop.place('O2', 'A', 2, 100)          # takes exactly the remaining 2
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_orders.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7f1169a7fec0>, order_id = 'O2'
+sku = 'A', quantity = 2, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+___________ test_o4_terminal_states_reject_transitions[ship-cancel] ____________
+
+shop = <bookstore.orders.Bookstore object at 0x7f1169ac9b20>
+snapshot = <function snapshot.<locals>.take at 0x7f1169a4e520>, first = 'ship'
+second = 'cancel'
+
+    @pytest.mark.parametrize('first, second', [
+        ('ship', 'ship'),
+        ('ship', 'cancel'),
+        ('cancel', 'ship'),
+        ('cancel', 'cancel'),
+    ])
+    def test_o4_terminal_states_reject_transitions(shop, snapshot, first, second):
+        shop.place('O1', 'A', 2, 100)
+        getattr(shop, first)('O1')
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:148: Failed
+_____________________ test_p2_discount_decision_table[D1] ______________________
+
+rule = 'D1', subtotal = 10000, premium = True, coupon = True, expected = 15
+
+    @pytest.mark.parametrize('rule, subtotal, premium, coupon, expected',
+                             DISCOUNT_COMPLETE_TABLE,
+                             ids=[r[0] for r in DISCOUNT_COMPLETE_TABLE])
+    def test_p2_discount_decision_table(rule, subtotal, premium, coupon, expected):
+        """REQ-P2, every rule of the complete discount decision table."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, True)
+
+tests/test_pricing.py:58: AssertionError
+_____________________ test_p2_discount_decision_table[D2] ______________________
+
+rule = 'D2', subtotal = 10000, premium = True, coupon = False, expected = 15
+
+    @pytest.mark.parametrize('rule, subtotal, premium, coupon, expected',
+                             DISCOUNT_COMPLETE_TABLE,
+                             ids=[r[0] for r in DISCOUNT_COMPLETE_TABLE])
+    def test_p2_discount_decision_table(rule, subtotal, premium, coupon, expected):
+        """REQ-P2, every rule of the complete discount decision table."""
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:58: AssertionError
+________________ test_p2_premium_threshold_boundaries[10000-15] ________________
+
+subtotal = 10000, expected = 15
+
+    @pytest.mark.parametrize('subtotal, expected', [
+        (1, 10), (9999, 10), (10000, 15), (10001, 15), (50000, 15),
+    ])
+    def test_p2_premium_threshold_boundaries(subtotal, expected):
+        """REQ-P2, BVA around 10,000 for premium customers."""
+>       assert discount_rate(subtotal, True, False) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:66: AssertionError
+_______________ test_p4_order_total[10000-True-False-False-9000] _______________
+
+subtotal = 10000, premium = True, coupon = False, express = False
+expected = 9000
+
+    @pytest.mark.parametrize('subtotal, premium, coupon, express, expected', [
+        (5000, False, False, False, 6000),     # no discount, standard shipping
+        (5000, False, True, True, 6250),       # 5000 - 250 + 1500
+        (9999, True, False, False, 9500),      # 9999 - 999 (999.9 floored) + 500
+        (10000, True, False, False, 9000),     # 10000 - 1500 + 500 (threshold)
+        (101, False, True, False, 1096),       # 101 - 5 (5.05 floored) + 1000
+        (14999, False, True, False, 15250),    # 14999 - 749 (749.95 floored) + 1000
+        (15000, True, False, True, 12750),     # shipping on ORIGINAL subtotal: free
+        (15789, False, True, False, 15000),    # 15789 - 789 (789.45 floored) + 0
+    ])
+    def test_p4_order_total(subtotal, premium, coupon, express, expected):
+        """REQ-P4 (with REQ-P2/P3), totals incl. floor rounding of the discount."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 9500 == 9000
+E        +  where 9500 = order_total(10000, True, False, False)
+
+tests/test_pricing.py:125: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_o2_stored_total_uses_pricing_rules - assert...
+FAILED tests/test_orders.py::test_o1_valid_quantity_boundaries[5] - ValueErro...
+FAILED tests/test_orders.py::test_o1_exact_stock_of_single_item - ValueError:...
+FAILED tests/test_orders.py::test_o1_stock_exhausted_by_earlier_orders - Valu...
+FAILED tests/test_orders.py::test_o4_terminal_states_reject_transitions[ship-cancel]
+FAILED tests/test_pricing.py::test_p2_discount_decision_table[D1] - assert 10...
+FAILED tests/test_pricing.py::test_p2_discount_decision_table[D2] - assert 10...
+FAILED tests/test_pricing.py::test_p2_premium_threshold_boundaries[10000-15]
+FAILED tests/test_pricing.py::test_p4_order_total[10000-True-False-False-9000]
+========================= 9 failed, 73 passed in 0.09s =========================

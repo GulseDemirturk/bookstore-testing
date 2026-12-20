@@ -1,0 +1,9 @@
+id,file,line,operator,original,mutant,suite,outcome,killed_by_count,killed_by
+M20,bookstore/orders.py,18,CRP (constant),'quantity': quantity,'quantity': 1,starter,survived,0,
+M21,bookstore/pricing.py,7,CRP (constant),return 10,return 5,starter,survived,0,
+M22,bookstore/pricing.py,22,CRP (constant),return 1000,return 1500,starter,killed,1,test_starter::test_standard_shipping
+M23,bookstore/orders.py,16,AOR (arithmetic),quantity * unit_price,quantity + unit_price,starter,survived,0,
+M24,bookstore/orders.py,26,CRP (constant),order['status'] = 'SHIPPED',order['status'] = 'PLACED',starter,survived,0,
+M25,bookstore/orders.py,10,Boolean negation,if order_id in self.orders:,if order_id not in self.orders:,starter,killed,1,test_starter::test_order_reduces_stock
+M26,bookstore/pricing.py,2,CRP (constant),if subtotal < 0:,if subtotal < -1:,starter,survived,0,
+M27,bookstore/orders.py,33,CRP (constant),order['status'] = 'CANCELLED',order['status'] = 'PLACED',starter,survived,0,

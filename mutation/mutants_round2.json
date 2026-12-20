@@ -1,0 +1,10 @@
+[
+  {"id": "M20", "file": "bookstore/orders.py", "line": 18, "operator": "CRP (constant)", "original": "'quantity': quantity", "mutant": "'quantity': 1"},
+  {"id": "M21", "file": "bookstore/pricing.py", "line": 7, "operator": "CRP (constant)", "original": "return 10", "mutant": "return 5"},
+  {"id": "M22", "file": "bookstore/pricing.py", "line": 22, "operator": "CRP (constant)", "original": "return 1000", "mutant": "return 1500"},
+  {"id": "M23", "file": "bookstore/orders.py", "line": 16, "operator": "AOR (arithmetic)", "original": "quantity * unit_price", "mutant": "quantity + unit_price"},
+  {"id": "M24", "file": "bookstore/orders.py", "line": 26, "operator": "CRP (constant)", "original": "order['status'] = 'SHIPPED'", "mutant": "order['status'] = 'PLACED'"},
+  {"id": "M25", "file": "bookstore/orders.py", "line": 10, "operator": "Boolean negation", "original": "if order_id in self.orders:", "mutant": "if order_id not in self.orders:"},
+  {"id": "M26", "file": "bookstore/pricing.py", "line": 2, "operator": "CRP (constant)", "original": "if subtotal < 0:", "mutant": "if subtotal < -1:"},
+  {"id": "M27", "file": "bookstore/orders.py", "line": 33, "operator": "CRP (constant)", "original": "order['status'] = 'CANCELLED'", "mutant": "order['status'] = 'PLACED'"}
+]

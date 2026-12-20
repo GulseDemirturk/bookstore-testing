@@ -1,0 +1,21 @@
+[
+  {"id": "M01", "file": "bookstore/pricing.py", "line": 2, "operator": "ROR (relational)", "original": "if subtotal < 0:", "mutant": "if subtotal <= 0:"},
+  {"id": "M02", "file": "bookstore/pricing.py", "line": 4, "operator": "ROR (relational)", "original": "if premium and subtotal >= 10000:", "mutant": "if premium and subtotal > 10000:"},
+  {"id": "M03", "file": "bookstore/pricing.py", "line": 4, "operator": "LCR (Boolean)", "original": "if premium and subtotal >= 10000:", "mutant": "if premium or subtotal >= 10000:"},
+  {"id": "M04", "file": "bookstore/pricing.py", "line": 5, "operator": "CRP (constant)", "original": "return 15", "mutant": "return 10"},
+  {"id": "M05", "file": "bookstore/pricing.py", "line": 8, "operator": "Boolean negation", "original": "if coupon:", "mutant": "if not coupon:"},
+  {"id": "M06", "file": "bookstore/pricing.py", "line": 14, "operator": "CRP (constant)", "original": "if subtotal < 0:", "mutant": "if subtotal < -1:"},
+  {"id": "M07", "file": "bookstore/pricing.py", "line": 16, "operator": "ROR (relational)", "original": "if subtotal >= 15000:", "mutant": "if subtotal > 15000:"},
+  {"id": "M08", "file": "bookstore/pricing.py", "line": 19, "operator": "CRP (constant)", "original": "return 500", "mutant": "return 1000"},
+  {"id": "M09", "file": "bookstore/pricing.py", "line": 20, "operator": "Boolean negation", "original": "if express:", "mutant": "if not express:"},
+  {"id": "M10", "file": "bookstore/pricing.py", "line": 26, "operator": "AOR (arithmetic)", "original": "discount = subtotal * discount_rate(subtotal, premium, coupon) // 100", "mutant": "discount = subtotal * discount_rate(subtotal, premium, coupon) / 100"},
+  {"id": "M11", "file": "bookstore/pricing.py", "line": 27, "operator": "AOR (arithmetic)", "original": "return subtotal - discount", "mutant": "return subtotal + discount"},
+  {"id": "M12", "file": "bookstore/orders.py", "line": 12, "operator": "ROR (relational)", "original": "if sku not in self.stock or quantity <= 0 or unit_price <= 0:", "mutant": "if sku not in self.stock or quantity <= 0 or unit_price < 0:"},
+  {"id": "M13", "file": "bookstore/orders.py", "line": 12, "operator": "CRP (constant)", "original": "quantity <= 0", "mutant": "quantity <= 0.5"},
+  {"id": "M14", "file": "bookstore/orders.py", "line": 14, "operator": "ROR (relational)", "original": "if quantity > self.stock[sku]:", "mutant": "if quantity >= self.stock[sku]:"},
+  {"id": "M15", "file": "bookstore/orders.py", "line": 17, "operator": "AOR (arithmetic)", "original": "self.stock[sku] -= quantity", "mutant": "self.stock[sku] += quantity"},
+  {"id": "M16", "file": "bookstore/orders.py", "line": 24, "operator": "ROR (relational)", "original": "if order['status'] != 'PLACED':", "mutant": "if order['status'] == 'PLACED':"},
+  {"id": "M17", "file": "bookstore/orders.py", "line": 30, "operator": "CRP (constant)", "original": "if order['status'] != 'PLACED':", "mutant": "if order['status'] != 'CANCELLED':"},
+  {"id": "M18", "file": "bookstore/orders.py", "line": 32, "operator": "AOR (arithmetic)", "original": "self.stock[order['sku']] += order['quantity']", "mutant": "self.stock[order['sku']] -= order['quantity']"},
+  {"id": "M19", "file": "bookstore/orders.py", "line": 14, "operator": "ROR (syntax-breaking)", "original": "if quantity > self.stock[sku]:", "mutant": "if quantity => self.stock[sku]:"}
+]

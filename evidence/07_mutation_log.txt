@@ -1,0 +1,99 @@
+$ python mutation/run_mutation.py --suite starter tests/test_starter.py
+M01  bookstore/pricing.py:2   survived     0 failing tests
+M02  bookstore/pricing.py:4   survived     0 failing tests
+M03  bookstore/pricing.py:4   survived     0 failing tests
+M04  bookstore/pricing.py:5   survived     0 failing tests
+M05  bookstore/pricing.py:8   survived     0 failing tests
+M06  bookstore/pricing.py:14  survived     0 failing tests
+M07  bookstore/pricing.py:16  survived     0 failing tests
+M08  bookstore/pricing.py:19  survived     0 failing tests
+M09  bookstore/pricing.py:20  killed       1 failing tests
+M10  bookstore/pricing.py:26  survived     0 failing tests
+M11  bookstore/pricing.py:27  survived     0 failing tests
+M12  bookstore/orders.py:12  survived     0 failing tests
+M13  bookstore/orders.py:12  survived     0 failing tests
+M14  bookstore/orders.py:14  survived     0 failing tests
+M15  bookstore/orders.py:17  killed       1 failing tests
+M16  bookstore/orders.py:24  survived     0 failing tests
+M17  bookstore/orders.py:30  survived     0 failing tests
+M18  bookstore/orders.py:32  survived     0 failing tests
+M19  bookstore/orders.py:14  invalid      0 failing tests
+Wrote /home/bookstore-testing-project/mutation/results_starter.csv
+
+$ python mutation/run_mutation.py --suite expanded tests
+M01  bookstore/pricing.py:2   killed       3 failing tests
+M02  bookstore/pricing.py:4   killed       5 failing tests
+M03  bookstore/pricing.py:4   killed      12 failing tests
+M04  bookstore/pricing.py:5   killed       9 failing tests
+M05  bookstore/pricing.py:8   killed      16 failing tests
+M06  bookstore/pricing.py:14  killed       1 failing tests
+M07  bookstore/pricing.py:16  killed       7 failing tests
+M08  bookstore/pricing.py:19  killed       5 failing tests
+M09  bookstore/pricing.py:20  killed      13 failing tests
+M10  bookstore/pricing.py:26  killed       4 failing tests
+M11  bookstore/pricing.py:27  killed      10 failing tests
+M12  bookstore/orders.py:12  killed       1 failing tests
+M13  bookstore/orders.py:12  survived     0 failing tests
+M14  bookstore/orders.py:14  killed       3 failing tests
+M15  bookstore/orders.py:17  killed      12 failing tests
+M16  bookstore/orders.py:24  killed       4 failing tests
+M17  bookstore/orders.py:30  killed       6 failing tests
+M18  bookstore/orders.py:32  killed       3 failing tests
+M19  bookstore/orders.py:14  invalid      0 failing tests
+Wrote /home/bookstore-testing-project/mutation/results_expanded.csv
+
+$ python mutation/run_mutation.py --suite coverage_only mutation/coverage_only_suite
+M01  bookstore/pricing.py:2   survived     0 failing tests
+M02  bookstore/pricing.py:4   survived     0 failing tests
+M03  bookstore/pricing.py:4   killed       1 failing tests
+M04  bookstore/pricing.py:5   killed       1 failing tests
+M05  bookstore/pricing.py:8   killed       2 failing tests
+M06  bookstore/pricing.py:14  survived     0 failing tests
+M07  bookstore/pricing.py:16  survived     0 failing tests
+M08  bookstore/pricing.py:19  killed       1 failing tests
+M09  bookstore/pricing.py:20  killed       2 failing tests
+M10  bookstore/pricing.py:26  survived     0 failing tests
+M11  bookstore/pricing.py:27  survived     0 failing tests
+M12  bookstore/orders.py:12  survived     0 failing tests
+M13  bookstore/orders.py:12  survived     0 failing tests
+M14  bookstore/orders.py:14  survived     0 failing tests
+M15  bookstore/orders.py:17  killed       1 failing tests
+M16  bookstore/orders.py:24  killed       1 failing tests
+M17  bookstore/orders.py:30  killed       1 failing tests
+M18  bookstore/orders.py:32  killed       1 failing tests
+M19  bookstore/orders.py:14  invalid      0 failing tests
+Wrote /home/bookstore-testing-project/mutation/results_coverage_only.csv
+
+$ python mutation/run_mutation.py --suite starter --mutants mutation/mutants_round2.json tests/test_starter.py
+M20  bookstore/orders.py:18  survived     0 failing tests
+M21  bookstore/pricing.py:7   survived     0 failing tests
+M22  bookstore/pricing.py:22  killed       1 failing tests
+M23  bookstore/orders.py:16  survived     0 failing tests
+M24  bookstore/orders.py:26  survived     0 failing tests
+M25  bookstore/orders.py:10  killed       1 failing tests
+M26  bookstore/pricing.py:2   survived     0 failing tests
+M27  bookstore/orders.py:33  survived     0 failing tests
+Wrote /home/bookstore-testing-project/mutation/results_starter_round2.csv
+
+$ python mutation/run_mutation.py --suite expanded --mutants mutation/mutants_round2.json tests
+M20  bookstore/orders.py:18  killed       4 failing tests
+M21  bookstore/pricing.py:7   killed       6 failing tests
+M22  bookstore/pricing.py:22  killed      10 failing tests
+M23  bookstore/orders.py:16  killed       4 failing tests
+M24  bookstore/orders.py:26  killed       3 failing tests
+M25  bookstore/orders.py:10  killed      22 failing tests
+M26  bookstore/pricing.py:2   killed       1 failing tests
+M27  bookstore/orders.py:33  killed       4 failing tests
+Wrote /home/bookstore-testing-project/mutation/results_expanded_round2.csv
+
+$ python mutation/run_mutation.py --suite coverage_only --mutants mutation/mutants_round2.json mutation/coverage_only_suite
+M20  bookstore/orders.py:18  killed       1 failing tests
+M21  bookstore/pricing.py:7   killed       1 failing tests
+M22  bookstore/pricing.py:22  killed       2 failing tests
+M23  bookstore/orders.py:16  survived     0 failing tests
+M24  bookstore/orders.py:26  killed       1 failing tests
+M25  bookstore/orders.py:10  killed       1 failing tests
+M26  bookstore/pricing.py:2   survived     0 failing tests
+M27  bookstore/orders.py:33  killed       1 failing tests
+Wrote /home/bookstore-testing-project/mutation/results_coverage_only_round2.csv
+

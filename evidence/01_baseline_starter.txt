@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/work/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 2 items
+
+tests/test_starter.py::test_standard_shipping PASSED                     [ 50%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+============================== 2 passed in 0.01s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /tmp/work/bookstore_project
+plugins: cov-7.1.0
+collected 2 items
+
+tests/test_starter.py ..                                                 [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27     12     10      3    49%   11, 13, 15, 23-26, 29-33
+bookstore/pricing.py       23      8     16      8    59%   3, 5, 7, 9, 15, 17, 19, 21
+-------------------------------------------------------------------
+TOTAL                      50     20     26     11    54%
+Coverage XML written to file evidence/coverage_baseline_starter.xml
+============================== 2 passed in 0.05s ===============================

@@ -1,0 +1,20 @@
+id,file,line,operator,original,mutant,suite,outcome,killed_by_count,killed_by
+M01,bookstore/pricing.py,2,ROR (relational),if subtotal < 0:,if subtotal <= 0:,starter,survived,0,
+M02,bookstore/pricing.py,4,ROR (relational),if premium and subtotal >= 10000:,if premium and subtotal > 10000:,starter,survived,0,
+M03,bookstore/pricing.py,4,LCR (Boolean),if premium and subtotal >= 10000:,if premium or subtotal >= 10000:,starter,survived,0,
+M04,bookstore/pricing.py,5,CRP (constant),return 15,return 10,starter,survived,0,
+M05,bookstore/pricing.py,8,Boolean negation,if coupon:,if not coupon:,starter,survived,0,
+M06,bookstore/pricing.py,14,CRP (constant),if subtotal < 0:,if subtotal < -1:,starter,survived,0,
+M07,bookstore/pricing.py,16,ROR (relational),if subtotal >= 15000:,if subtotal > 15000:,starter,survived,0,
+M08,bookstore/pricing.py,19,CRP (constant),return 500,return 1000,starter,survived,0,
+M09,bookstore/pricing.py,20,Boolean negation,if express:,if not express:,starter,killed,1,test_starter::test_standard_shipping
+M10,bookstore/pricing.py,26,AOR (arithmetic),"discount = subtotal * discount_rate(subtotal, premium, coupon) // 100","discount = subtotal * discount_rate(subtotal, premium, coupon) / 100",starter,survived,0,
+M11,bookstore/pricing.py,27,AOR (arithmetic),return subtotal - discount,return subtotal + discount,starter,survived,0,
+M12,bookstore/orders.py,12,ROR (relational),if sku not in self.stock or quantity <= 0 or unit_price <= 0:,if sku not in self.stock or quantity <= 0 or unit_price < 0:,starter,survived,0,
+M13,bookstore/orders.py,12,CRP (constant),quantity <= 0,quantity <= 0.5,starter,survived,0,
+M14,bookstore/orders.py,14,ROR (relational),if quantity > self.stock[sku]:,if quantity >= self.stock[sku]:,starter,survived,0,
+M15,bookstore/orders.py,17,AOR (arithmetic),self.stock[sku] -= quantity,self.stock[sku] += quantity,starter,killed,1,test_starter::test_order_reduces_stock
+M16,bookstore/orders.py,24,ROR (relational),if order['status'] != 'PLACED':,if order['status'] == 'PLACED':,starter,survived,0,
+M17,bookstore/orders.py,30,CRP (constant),if order['status'] != 'PLACED':,if order['status'] != 'CANCELLED':,starter,survived,0,
+M18,bookstore/orders.py,32,AOR (arithmetic),self.stock[order['sku']] += order['quantity'],self.stock[order['sku']] -= order['quantity'],starter,survived,0,
+M19,bookstore/orders.py,14,ROR (syntax-breaking),if quantity > self.stock[sku]:,if quantity => self.stock[sku]:,starter,invalid,0,
